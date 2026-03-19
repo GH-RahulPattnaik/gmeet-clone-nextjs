@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Light / Dark CSS variables ─────────────────────────── */
+:root {
+  --bg:                  #ffffff;
+  --bg-secondary:        #f1f3f4;
+  --bg-card:             #ffffff;
+  --border:              #e2e8f0;
+  --text-primary:        #3c4043;
+  --text-secondary:      #5f6368;
+  --text-muted:          #9aa0a6;
+  --sidebar-active-bg:   #e8f0fe;
+  --sidebar-active-text: #1a73e8;
+  --input-border:        #dadce0;
+  --hover-bg:            #f1f3f4;
+  --divider:             #e2e8f0;
+}
+
+.dark {
+  --bg:                  #1a1c1e;
+  --bg-secondary:        #2a2c2e;
+  --bg-card:             #2a2c2e;
+  --border:              #3c3f41;
+  --text-primary:        #e8eaed;
+  --text-secondary:      #9aa0a6;
+  --text-muted:          #5f6368;
+  --sidebar-active-bg:   #1e3a5f;
+  --sidebar-active-text: #7ab0ff;
+  --input-border:        #5f6368;
+  --hover-bg:            #2e3133;
+  --divider:             #3c3f41;
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ── Material Symbols ────────────────────────────────────── */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 300, "GRAD" 0, "opsz" 24;
+  user-select: none;
+  vertical-align: middle;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Input placeholder colour in dark mode ───────────────── */
+input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar             { width: 8px; }
+::-webkit-scrollbar-track       { background: transparent; }
+::-webkit-scrollbar-thumb       { background: #dadce0; border-radius: 4px; }
+.dark ::-webkit-scrollbar-thumb { background: #3c3f41; }
+
+/* ── Slider animation ────────────────────────────────────── */
+@keyframes rmFadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
